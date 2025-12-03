@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Вибір ролі</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f5f5f5; }
+        .container { max-width: 400px; margin: 100px auto; background: white; padding: 40px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; }
+        h1 { color: #333; margin-bottom: 30px; }
+        .role-btn { display: block; width: 100%; padding: 15px; margin: 10px 0; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; text-decoration: none; }
+        .guest { background-color: #6c757d; color: white; }
+        .admin { background-color: #007bff; color: white; }
+        .role-btn:hover { opacity: 0.9; }
+        p { color: #666; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏆 Спортивні змагання</h1>
+        <p>Оберіть роль для входу:</p>
+        
+        <form th:action="@{/login}" method="post">
+            <button type="submit" name="role" value="guest" class="role-btn guest">
+                👤 Увійти як Гість
+            </button>
+            <button type="submit" name="role" value="admin" class="role-btn admin">
+                👑 Увійти як Адміністратор
+            </button>
+        </form>
+        
+        <p><small>Гість: перегляд та пошук<br>Адмін: + створення/редагування/видалення</small></p>
+    </div>
+</body>
+</html>

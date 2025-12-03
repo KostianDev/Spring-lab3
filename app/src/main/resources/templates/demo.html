@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Демонстрація Spring</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f5f5f5; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1, h2 { color: #333; }
+        .nav { margin-bottom: 20px; }
+        .nav a { margin-right: 15px; color: #007bff; text-decoration: none; }
+        .demo-block { background-color: #f8f9fa; padding: 20px; border-radius: 5px; margin: 20px 0; border-left: 4px solid #007bff; }
+        .demo-block h3 { margin-top: 0; color: #0056b3; }
+        .code { background-color: #e9ecef; padding: 10px; border-radius: 4px; font-family: monospace; font-size: 12px; overflow-x: auto; }
+        .same { color: #28a745; font-weight: bold; }
+        .different { color: #dc3545; font-weight: bold; }
+        table { width: 100%; margin: 10px 0; }
+        td { padding: 8px; vertical-align: top; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <a href="/">🏠 Головна</a>
+            <a href="/schedule">📅 Розклад</a>
+            <a href="/teams">👥 Команди</a>
+        </div>
+
+        <h1>⚙️ Демонстрація можливостей Spring Framework</h1>
+
+        <div class="demo-block">
+            <h3>1. Анотації @Component (@Repository, @Service, @Controller)</h3>
+            <p>У проекті використовуються:</p>
+            <ul>
+                <li><code>@Repository</code> - StubTeamRepository, StubGameRepository, StubGameResultRepository</li>
+                <li><code>@Service</code> - TeamServiceImpl, GameServiceImpl, GameResultServiceImpl</li>
+                <li><code>@Controller</code> - HomeController, ScheduleController, TeamController, DemoController</li>
+            </ul>
+        </div>
+
+        <div class="demo-block">
+            <h3>2. Анотація @Bean (в AppConfig)</h3>
+            <p>Біни створюються через @Bean методи у класі конфігурації:</p>
+            <div class="code">
+                @Bean<br>
+                public NotificationService emailNotificationService() { ... }<br><br>
+                @Bean @Scope("prototype")<br>
+                public NotificationService smsNotificationService() { ... }
+            </div>
+        </div>
+
+        <div class="demo-block">
+            <h3>3. Singleton vs Prototype Scope</h3>
+            <h4>Email Service (Singleton):</h4>
+            <table>
+                <tr>
+                    <td><strong>Виклик 1:</strong></td>
+                    <td class="code" th:text="${email1}"></td>
+                </tr>
+                <tr>
+                    <td><strong>Виклик 2:</strong></td>
+                    <td class="code" th:text="${email2}"></td>
+                </tr>
+                <tr>
+                    <td><strong>Той самий об'єкт?</strong></td>
+                    <td><span th:class="${emailSame} ? 'same' : 'different'" 
+                             th:text="${emailSame} ? '✅ ТАК (singleton)' : '❌ НІ'"></span></td>
+                </tr>
+            </table>
+
+            <h4>SMS Service (Prototype):</h4>
+            <table>
+                <tr>
+                    <td><strong>Виклик 1:</strong></td>
+                    <td class="code" th:text="${sms1}"></td>
+                </tr>
+                <tr>
+                    <td><strong>Виклик 2:</strong></td>
+                    <td class="code" th:text="${sms2}"></td>
+                </tr>
+                <tr>
+                    <td><strong>Той самий об'єкт?</strong></td>
+                    <td><span th:class="${smsSame} ? 'same' : 'different'" 
+                             th:text="${smsSame} ? '✅ ТАК' : '❌ НІ (prototype - новий екземпляр)'"></span></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="demo-block">
+            <h3>4. Ін'єкція залежностей</h3>
+            <table>
+                <tr>
+                    <td><strong>Через конструктор:</strong></td>
+                    <td>StubGameRepository, GameServiceImpl, ScheduleController</td>
+                </tr>
+                <tr>
+                    <td><strong>Через сетер:</strong></td>
+                    <td>StubGameResultRepository, GameResultServiceImpl</td>
+                </tr>
+                <tr>
+                    <td><strong>Напряму у поле (@Autowired):</strong></td>
+                    <td>TeamServiceImpl, TeamController</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="demo-block">
+            <h3>5. Структура проекту</h3>
+            <div class="code">
+lab2/<br>
+├── config/<br>
+│   └── AppConfig.java (@Configuration, @Bean)<br>
+├── controller/<br>
+│   ├── HomeController.java (@Controller)<br>
+│   ├── ScheduleController.java (@Controller)<br>
+│   ├── TeamController.java (@Controller)<br>
+│   └── DemoController.java (@Controller)<br>
+├── model/<br>
+│   ├── Team.java<br>
+│   ├── Game.java<br>
+│   └── GameResult.java<br>
+├── repository/<br>
+│   ├── TeamRepository.java (interface)<br>
+│   ├── GameRepository.java (interface)<br>
+│   ├── GameResultRepository.java (interface)<br>
+│   └── impl/<br>
+│       ├── StubTeamRepository.java (@Repository)<br>
+│       ├── StubGameRepository.java (@Repository)<br>
+│       └── StubGameResultRepository.java (@Repository)<br>
+└── service/<br>
+    ├── TeamService.java (interface)<br>
+    ├── GameService.java (interface)<br>
+    ├── GameResultService.java (interface)<br>
+    ├── NotificationService.java (POJO для @Bean)<br>
+    └── impl/<br>
+        ├── TeamServiceImpl.java (@Service)<br>
+        ├── GameServiceImpl.java (@Service)<br>
+        └── GameResultServiceImpl.java (@Service)
+            </div>
+        </div>
+    </div>
+</body>
+</html>
